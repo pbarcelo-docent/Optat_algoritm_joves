@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocol Ombra · Escape room</title>
+<style>
+:root{--bg:#0b1020;--panel:#141d33;--panel2:#1b2944;--ink:#eef3ff;--muted:#aab8d2;--cyan:#66e3df;--pink:#ff668a;--gold:#ffd479;--ok:#8ce2a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#26365c 0,#0b1020 42%);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{padding:42px 20px 30px;text-align:center;border-bottom:1px solid #33415e}
+.kicker{letter-spacing:.22em;color:var(--cyan);font-size:.76rem;font-weight:800}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1;margin:14px 0;color:#fff;letter-spacing:.04em}
+.subtitle{color:var(--muted);max-width:760px;margin:0 auto}
+.wrap{max-width:960px;margin:auto;padding:24px 18px 60px}
+.status{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;background:#10192b;border:1px solid #354565;border-radius:14px;padding:14px 18px;margin:20px 0}
+.progress{height:8px;background:#283651;border-radius:9px;overflow:hidden;flex:1;min-width:120px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:.3s}
+.pill{color:var(--cyan);font-weight:800;font-size:.85rem}
+.card{background:linear-gradient(145deg,var(--panel),#10182b);border:1px solid #344463;border-radius:18px;padding:clamp(18px,4vw,30px);margin:18px 0;box-shadow:0 12px 35px #0003}
+.card h2{margin-top:0;font-size:1.55rem}.tag{color:var(--gold);font-size:.76rem;letter-spacing:.12em;font-weight:800}
+.intro{font-size:1.08rem;color:#dbe5f8}.evidence{background:#0b1426;border-left:4px solid var(--cyan);padding:15px 18px;border-radius:8px;margin:16px 0;color:#dce7f8}
+.question{margin:22px 0}.question h3{font-size:1.05rem;margin-bottom:10px}
+label.option{display:block;padding:12px 14px;margin:8px 0;border:1px solid #425271;border-radius:10px;cursor:pointer;background:#17233a}
+label.option:hover{border-color:var(--cyan);background:#1b2b46}input[type=radio]{accent-color:var(--cyan);margin-right:9px}
+textarea,input[type=text]{width:100%;padding:12px;border-radius:9px;border:1px solid #52617e;background:#0b1426;color:white;font:inherit}
+button{border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer;background:var(--cyan);color:#07121d;margin:8px 8px 0 0}
+button.secondary{background:#263653;color:var(--ink);border:1px solid #52617e}
+button:disabled{opacity:.35;cursor:not-allowed}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
+.feedback.ok{display:block;background:#143326;border:1px solid #397c55;color:#b9f4c9}
+.feedback.no{display:block;background:#3a1c2a;border:1px solid #8b405a;color:#ffd2df}
+.locked{opacity:.55}.hidden{display:none!important}
+.finalcode{font-size:clamp(2.2rem,8vw,4rem);letter-spacing:.35em;color:var(--gold);font-weight:900;text-align:center;background:#080e1a;border:1px dashed var(--gold);padding:20px;border-radius:14px}
+small,.muted{color:var(--muted)}footer{text-align:center;color:#8fa0bd;padding:28px 10px;font-size:.85rem}
+details{background:#0d1729;padding:12px 15px;border-radius:10px;margin:12px 0}summary{cursor:pointer;color:var(--cyan);font-weight:700}
+@media print{body{background:white;color:#111}.card,.status{box-shadow:none;background:white;color:#111;border:1px solid #888}.muted,.subtitle,small{color:#444}button,.progress{display:none!important}}
+</style></head>
+<body>
+<header><div class="kicker">UNITAT D'INVESTIGACIÓ DIGITAL · EXPEDIENT 05</div>
+<h1>PROTOCOL OMBRA</h1><p class="subtitle">Els algoritmes no són neutrals. Investiga les evidències, reconstrueix el mecanisme i recupera la capacitat crítica del grup.</p></header>
+<main class="wrap">
+<section class="card"><div class="tag">BRÍFING CONFIDENCIAL</div><h2>El cas: una realitat cada vegada més estreta</h2>
+<p class="intro">Un grup de joves passa cada vegada més temps en una plataforma de recomanació. El seu feed s'ha anat omplint de continguts semblants, missatges polaritzadors i models rígids de relació i identitat. Algunes conductes violentes comencen a semblar normals.</p>
+<p>La vostra tasca és actuar com a equip d'investigació socioeducativa. No basta identificar el problema: heu d'explicar-ne els mecanismes i proposar una resposta educativa amb perspectiva de gènere.</p>
+<div class="evidence"><b>Regla del joc:</b> cada missió s'ha de resoldre a partir de les evidències i del raonament. Si la resposta és correcta, obtindreu una xifra. Anoteu-les en ordre. No avanceu per intuïció: contrasteu les proves.</div>
+<p><b>Temps orientatiu:</b> 50–70 minuts · <b>Modalitat:</b> equips de 3–4 · <b>Nivell:</b> expert.</p>
+</section>
+<div class="status"><span class="pill" id="progressText">0 / 5 missions desbloquejades</span><div class="progress"><div class="bar" id="bar"></div></div><span class="pill" id="score">0 xifres</span></div>
+
+<section class="card mission" id="m1"><div class="tag">MISSIÓ 01 · ANÀLISI DEL FEED</div><h2>La cambra que s'estreny</h2>
+<p>La Jana cerca tres vídeos sobre alimentació i imatge corporal. S'atura més estona en continguts que prometen resultats ràpids, en guarda dos i comenta un vídeo. Durant els dies següents, el feed li recomana cada vegada més continguts semblants i gairebé no li mostra perspectives alternatives.</p>
+<div class="evidence"><b>Evidència A:</b> l'algoritme registra likes, comentaris, cerques, temps de visualització i interaccions. <br><b>Evidència B:</b> les recomanacions similars redueixen progressivament la diversitat de punts de vista.</div>
+<div class="question"><h3>1. Quin mecanisme descriu millor el cas?</h3>
+<label class="option"><input type="radio" name="q1" value="a"> Una cambra d'eco: les interaccions reforcen l'exposició a continguts i visions semblants.</label>
+<label class="option"><input type="radio" name="q1" value="b"> Una moderació neutral que garanteix diversitat d'opinions.</label>
+<label class="option"><input type="radio" name="q1" value="c"> Una decisió conscient de la Jana de consultar fonts plurals.</label></div>
+<div class="question"><h3>2. Quina interpretació és més rigorosa?</h3>
+<label class="option"><input type="radio" name="q1b" value="a"> L'algoritme llegeix directament les conviccions íntimes de la Jana.</label>
+<label class="option"><input type="radio" name="q1b" value="b"> Les dades de comportament alimenten recomanacions que poden reforçar interessos previs i limitar perspectives.</label>
+<label class="option"><input type="radio" name="q1b" value="c"> El feed és un reflex complet i objectiu de la realitat.</label></div>
+<button onclick="check(1)">Validar missió</button><div class="feedback" id="f1"></div></section>
+
+<section class="card mission locked" id="m2"><div class="tag">MISSIÓ 02 · DETECCIÓ DE DISCURSOS</div><h2>La indignació com a combustible</h2>
+<p>En Marc rep vídeos que ridiculitzen el feminisme i culpabilitzen les dones. Es presenten com a humor, provocació o rebel·lia. Els vídeos amb més comentaris i reaccions apareixen repetidament i alguns creadors s'autodefineixen com a incels o representants de la manosphere.</p>
+<div class="evidence"><b>Evidència C:</b> els continguts que provoquen por, ràbia o indignació poden generar més interacció. <br><b>Evidència D:</b> la manosphere inclou discursos i comunitats que poden difondre visions masclistes i antifeministes.</div>
+<div class="question"><h3>1. Quina hipòtesi explica millor la visibilitat d'aquests vídeos?</h3>
+<label class="option"><input type="radio" name="q2" value="a"> La plataforma prioritza necessàriament els continguts més fiables.</label>
+<label class="option"><input type="radio" name="q2" value="b"> La interacció emocional pot afavorir-ne la recomanació i amplificar-ne l'abast.</label>
+<label class="option"><input type="radio" name="q2" value="c"> El format humorístic elimina el potencial discriminatori del missatge.</label></div>
+<div class="question"><h3>2. Quina lectura crítica cal fer?</h3>
+<label class="option"><input type="radio" name="q2b" value="a"> Cal analitzar el contingut i els efectes: l'etiqueta d'humor no neutralitza la culpabilització ni la desigualtat.</label>
+<label class="option"><input type="radio" name="q2b" value="b"> Tot contingut provocador és necessàriament discurs d'odi.</label>
+<label class="option"><input type="radio" name="q2b" value="c"> Si és popular, representa l'opinió de la majoria de joves.</label></div>
+<button onclick="check(2)">Validar missió</button><div class="feedback" id="f2"></div></section>
+
+<section class="card mission locked" id="m3"><div class="tag">MISSIÓ 03 · VIOLÈNCIA DIGITAL</div><h2>Quan el dany sembla normal</h2>
+<p>En un grup de classe es comparteixen captures privades sense permís, es fan comentaris humiliants i es demana a una noia que comparteixi la ubicació amb la parella “per demostrar confiança”. Diverses persones ho minimitzen perquè “a les xarxes passa sempre”.</p>
+<div class="evidence"><b>Evidència E:</b> la repetició i la manca de conseqüències visibles poden fer que insults, humiliacions, assetjament i control es percebin com a pràctiques normals.</div>
+<div class="question"><h3>1. Quin element contribueix a la normalització?</h3>
+<label class="option"><input type="radio" name="q3" value="a"> La repetició de conductes i la minimització del dany.</label>
+<label class="option"><input type="radio" name="q3" value="b"> La presència de normes de consentiment i protecció.</label>
+<label class="option"><input type="radio" name="q3" value="c"> La desaparició automàtica de l'impacte emocional quan passa en línia.</label></div>
+<div class="question"><h3>2. Quina actuació educativa és més adequada com a primera resposta?</h3>
+<label class="option"><input type="radio" name="q3b" value="a"> Demanar a la víctima que abandoni totes les xarxes.</label>
+<label class="option"><input type="radio" name="q3b" value="b"> Escoltar sense culpabilitzar, protegir la persona afectada, documentar la situació i activar els protocols pertinents.</label>
+<label class="option"><input type="radio" name="q3b" value="c"> Tractar-ho com una broma per evitar més conflicte.</label></div>
+<button onclick="check(3)">Validar missió</button><div class="feedback" id="f3"></div></section>
+
+<section class="card mission locked" id="m4"><div class="tag">MISSIÓ 04 · IDENTITAT I GÈNERE</div><h2>El mirall algorítmic</h2>
+<p>Després de consumir vídeos sobre “masculinitat d'èxit”, en Biel rep missatges que associen el valor dels nois amb el domini i el rebuig del feminisme. Na Laia rep continguts que vinculen l'autoestima amb l'aparença, la hipersexualització i la validació externa.</p>
+<div class="evidence"><b>Evidència F:</b> l'exposició continuada pot reforçar models de masculinitat, feminitat i relacions basats en estereotips, dominació, hipersexualització o competitivitat extrema.</div>
+<div class="question"><h3>1. Quina conseqüència potencial descriu el document?</h3>
+<label class="option"><input type="radio" name="q4" value="a"> Els continguts digitals determinen de manera irreversible la identitat.</label>
+<label class="option"><input type="radio" name="q4" value="b"> Poden influir en l'autoimatge, les expectatives vitals i la manera d'entendre l'amor, el consentiment, el poder i la igualtat.</label>
+<label class="option"><input type="radio" name="q4" value="c"> Només afecten les preferències d'entreteniment.</label></div>
+<div class="question"><h3>2. Quina conclusió evita una mirada simplista?</h3>
+<label class="option"><input type="radio" name="q4b" value="a"> Cal analitzar com interactuen els continguts, les experiències i el context social; no atribuir un efecte automàtic a cada vídeo.</label>
+<label class="option"><input type="radio" name="q4b" value="b"> Tots els nois i totes les noies reaccionen de la mateixa manera.</label>
+<label class="option"><input type="radio" name="q4b" value="c"> La identitat queda fixada pel primer contingut recomanat.</label></div>
+<button onclick="check(4)">Validar missió</button><div class="feedback" id="f4"></div></section>
+
+<section class="card mission locked" id="m5"><div class="tag">MISSIÓ 05 · DISSENY D'INTERVENCIÓ</div><h2>Trencar el protocol</h2>
+<p>Sou un equip d'educació no formal. Heu de dissenyar una primera resposta per al grup: no es tracta de prohibir Internet, sinó d'enfortir l'autonomia i la capacitat crítica de les persones joves.</p>
+<div class="evidence"><b>Evidència G:</b> l'alfabetització digital amb perspectiva de gènere implica qüestionar missatges, identificar discursos d'odi i desinformació, comprendre els algoritmes i reconèixer-ne l'impacte en emocions, creences i comportaments.</div>
+<div class="question"><h3>1. Quin plantejament és més coherent amb el repte?</h3>
+<label class="option"><input type="radio" name="q5" value="a"> Una xerrada moralitzadora que prohibeixi les plataformes.</label>
+<label class="option"><input type="radio" name="q5" value="b"> Una investigació participativa de recomanacions i missatges, contrast de fonts, anàlisi de gènere i creació col·lectiva de pautes de resposta.</label>
+<label class="option"><input type="radio" name="q5" value="c"> Una campanya que demani confiar en els resultats més virals.</label></div>
+<div class="question"><h3>2. Quina evidència permetria valorar l'aprenentatge?</h3>
+<label class="option"><input type="radio" name="q5b" value="a"> El nombre de likes aconseguits per la campanya.</label>
+<label class="option"><input type="radio" name="q5b" value="b"> La capacitat de l'equip per justificar decisions amb evidències, identificar riscos i proposar accions de prevenció i relacions igualitàries.</label>
+<label class="option"><input type="radio" name="q5b" value="c"> La quantitat de pantalles utilitzades.</label></div>
+<button onclick="check(5)">Validar missió</button><div class="feedback" id="f5"></div></section>
+
+<section class="card hidden" id="finish"><div class="tag">EXPEDIENT RESOLT</div><h2>Accés recuperat</h2>
+<p>Heu completat les cinc missions. La vostra clau de verificació és:</p>
+<div class="finalcode" id="code">48261</div>
+<p><b>Instrucció:</b> introduïu aquesta clau a la tasca de Google Classroom indicada pel professorat. La clau acredita que heu arribat al final de l'escape room; no substitueix el lliurament de les evidències o reflexions que us demani el professorat.</p>
+<p class="muted">Abans de tancar l'expedient, responeu oralment: quina decisió de la plataforma és aparentment tècnica però té conseqüències socials i de gènere?</p>
+<button onclick="window.print()">Descarregar / imprimir en PDF</button>
+<button class="secondary" onclick="location.reload()">Reiniciar escape room</button>
+</section>
+<section class="card"><h2>Registre de camp</h2><p>Feu servir aquest espai per anotar una evidència o una idea rellevant de cada missió. Aquest registre no s'envia automàticament al professorat.</p>
+<textarea id="notes" rows="5" placeholder="Anotacions de l'equip..."></textarea><p><small>Consell: podeu imprimir o desar aquesta pàgina com a PDF des del botó final o des del navegador (Imprimeix → Desa com a PDF).</small></p></section>
+</main><footer>PROTOCOL OMBRA · Mòdul optatiu: Joves i educació no formal · Material didàctic</footer>
+<script>
+const answers={1:['a','b'],2:['b','a'],3:['a','b'],4:['b','a'],5:['b','b']};
+const clues={1:'4',2:'8',3:'2',4:'6',5:'1'};
+const explanations={
+1:'Correcte. Les interaccions alimenten recomanacions similars; això pot reduir la diversitat i reforçar visions prèvies.',
+2:'Correcte. La interacció emocional pot donar més visibilitat a continguts polèmics. El format humorístic no elimina els efectes discriminatoris.',
+3:'Correcte. Repetició i minimització poden normalitzar el dany. La resposta ha de protegir i no culpabilitzar.',
+4:'Correcte. Els continguts poden influir en autoimatge i expectatives, però no determinen mecànicament totes les identitats.',
+5:'Correcte. L'educació crítica ha de ser activa, participativa i amb perspectiva de gènere; cal valorar el raonament i les evidències.'
+};
+let done=new Set();
+function check(n){
+ if(done.has(n))return;
+ const a=document.querySelector('input[name="q'+n+'"]:checked');
+ const b=document.querySelector('input[name="q'+n+'b"]:checked');
+ const f=document.getElementById('f'+n);
+ if(!a||!b){f.className='feedback no';f.textContent='Resoleu les dues qüestions abans de validar.';return;}
+ if(a.value===answers[n][0]&&b.value===answers[n][1]){
+  done.add(n);f.className='feedback ok';f.innerHTML=explanations[n]+' <b>Xifra desbloquejada: '+clues[n]+'</b>';
+  const next=document.getElementById('m'+(n+1));if(next)next.classList.remove('locked');
+  document.querySelectorAll('#m'+n+' input').forEach(x=>x.disabled=true);
+  document.querySelector('#m'+n+' button').disabled=true;
+  document.getElementById('progressText').textContent=done.size+' / 5 missions desbloquejades';
+  document.getElementById('score').textContent=done.size+' xifres';
+  document.getElementById('bar').style.width=(done.size*20)+'%';
+  if(done.size===5){document.getElementById('finish').classList.remove('hidden');document.getElementById('finish').scrollIntoView({behavior:'smooth'});}
+ }else{f.className='feedback no';f.textContent='Encara no. Reviseu les evidències: distingiu entre el mecanisme, les seves conseqüències i la resposta educativa. Podeu tornar-ho a provar.';}
+}
+</script></body></html>
